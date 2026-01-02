@@ -48,15 +48,6 @@ size_t CUDAAllocatorConfig::parseAllocatorConfig(
       tokenizer[i],
       " != ",
       get()->name());
-  if (used_cudaMallocAsync) {
-    int version = 0;
-    C10_CUDA_CHECK(cudaDriverGetVersion(&version));
-    TORCH_CHECK(
-        version >= 11040,
-        "backend:cudaMallocAsync requires CUDA runtime "
-        "11.4 or newer, but cudaDriverGetVersion returned ",
-        version);
-  }
 #endif // USE_ROCM
   return i;
 }

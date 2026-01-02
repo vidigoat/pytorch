@@ -10,10 +10,6 @@
 
 #define USE_LINALG_SOLVER
 
-constexpr bool use_cusolver_potrf_batched_ = true;
-
-constexpr bool use_cusolver_syevj_batched_ = true;
-
 // From cuSOLVER doc: Jacobi method has quadratic convergence, so the accuracy is not proportional to number of sweeps.
 //   To guarantee certain accuracy, the user should configure tolerance only.
 // The current pytorch implementation sets gesvdj tolerance to epsilon of a C++ data type to target the best possible precision.
