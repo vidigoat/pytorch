@@ -475,6 +475,18 @@ class TestLRScheduler(TestCase):
         with self.assertRaises(ValueError):
             LinearLR(self.opt, start_factor=start_factor, total_iters=iters)
 
+    def test_constantlr_factor_limits1(self):
+        factor = 0.0
+        iters = 4
+        with self.assertRaises(ValueError):
+            ConstantLR(self.opt, factor=factor, total_iters=iters)
+
+    def test_constantlr_factor_limits2(self):
+        factor = 1.1
+        iters = 4
+        with self.assertRaises(ValueError):
+            ConstantLR(self.opt, factor=factor, total_iters=iters)
+
     def test_constantlr_with_epoch(self):
         # lr = 0.025     if epoch < 5
         # lr = 0.005    if 5 <= epoch
